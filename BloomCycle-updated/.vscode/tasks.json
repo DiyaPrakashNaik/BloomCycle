@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Test BloomCycle",
+      "type": "shell",
+      "command": "node",
+      "args": ["--test", "test/insights.test.js", "test/api.test.js"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdf2f8">
+  <meta name="description" content="Explore BloomCycle, a women’s health companion with life-stage tracking, educational AI assistance, care planning and mobile-friendly dashboards.">
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <title>BloomCycle · Women’s health companion</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Raleway:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="appSplash" class="app-splash" role="status" aria-label="Opening BloomCycle">
+    <div class="splash-orbit"><span></span><img src="/icon-192.png" alt="BloomCycle"></div>
+    <strong>BloomCycle</strong><small>Care at every stage</small>
+  </div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="BloomCycle home">
+        <span class="brandmark"><img src="/icon-192.png" alt=""></span>
+        <span>BloomCycle<small>Health companion</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="search-wrap" id="searchWrap">
+          <button class="motion-icon-btn" id="searchToggle" aria-label="Search workspace" aria-expanded="false" aria-controls="workspaceSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button>
+          <div class="search-panel" id="workspaceSearch" hidden><input id="searchInput" type="search" placeholder="Search pages and actions" aria-label="Search pages and actions"><div id="searchResults"></div></div>
+        </div>
+        <select id="role" aria-label="Dashboard role"><option value="woman">Woman</option><option value="doctor">Doctor</option><option value="asha">ASHA worker</option><option value="family">Trusted family</option><option value="admin">Admin</option></select>
+        <button class="btn install-btn" id="install">Install app</button>
+        <button class="notification-btn" id="notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 20a2 2 0 0 0 4 0"/></svg><span id="notificationCount" hidden></span></button>
+        <button class="sos-top" id="sosTop">SOS</button>
+        <button class="btn" id="findCare">Hospitals</button>
+        <div class="menu-wrap">
+          <button class="motion-icon-btn" id="quickMenu" aria-label="Quick menu" aria-expanded="false" aria-controls="quickMenuPanel">•••</button>
+          <div class="quick-menu-panel" id="quickMenuPanel" hidden>
+            <button data-quick-action="log">Log check-in</button><button data-quick-action="voice">Voice assistant</button><button data-quick-action="settings">Profile settings</button><button data-quick-action="shareApp">Share app link</button>
+          </div>
+        </div>
+        <button class="btn" id="signOut">Sign out</button>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <div class="nav-caption">YOUR WORKSPACE</div>
+      <nav id="nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="side-note"><span class="side-spark">✳</span><strong>Care at every stage</strong><p>Your journal stays in this local demo workspace.</p></div>
+        <button class="profile-link" id="profileLink"><span class="avatar" id="avatar">A</span><span><b id="profileName">Ananya</b><small>Personal profile</small></span><span class="chevron">›</span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="breadcrumb workspace-crumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+      <div id="content" class="content" aria-live="polite"><div class="skeleton-handoff" role="status" aria-label="Loading workspace"><div class="skeleton-block skeleton-hero"></div><div class="skeleton-block"></div><div class="skeleton-block"></div></div></div>
+    </main>
+  </div>
+  <dialog id="modal"><div id="modalBody"></div></dialog>
+  <div id="toast" role="status"></div>
+  <footer class="assistant-footer"><button id="assistantDock" type="button" aria-label="Open AI health assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg> AI assistant</button></footer>
+  <section id="loginScreen" class="login-screen" aria-label="BloomCycle sign in">
+    <div class="login-art">
+      <div class="login-brand"><img src="/icon-192.png" alt=""> BloomCycle</div>
+      <div class="login-copy"><div class="eyebrow">YOUR HEALTH, EVERY STAGE</div><h1>Care that grows with you.</h1><p>A companion for menstrual, maternal and postpartum wellbeing.</p></div>
+      <img class="login-illustration" src="/care-illustration.svg" alt="Illustration of a woman surrounded by flowers">
+    </div>
+    <div class="login-panel"><div class="login-card">
+      <div class="eyebrow">BLOOMCYCLE WORKSPACE</div><h2>Welcome to BloomCycle</h2>
+      <div class="auth-tabs" role="tablist" aria-label="Choose how to continue">
+        <button type="button" role="tab" id="signInTab" aria-controls="loginForm" aria-selected="true" data-auth-mode="signin">Sign in</button>
+        <button type="button" role="tab" id="createAccountTab" aria-controls="signupForm" aria-selected="false" data-auth-mode="signup">Create account</button>
+        <button type="button" role="tab" id="demoTab" aria-controls="demoForm" aria-selected="false" data-auth-mode="demo">Demo</button>
+      </div>
+      <form id="loginForm" class="form-grid auth-panel" role="tabpanel" aria-labelledby="signInTab">
+        <p class="muted">Sign in with your email and password.</p>
+        <label class="field">Email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+        <label class="field">Password<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+      <form id="signupForm" class="form-grid auth-panel" role="tabpanel" aria-labelledby="createAccountTab" hidden>
+        <p class="muted">Create an account with your email and a password.</p>
+        <label class="field">Display name<input name="name" required maxlength="60" autocomplete="name" placeholder="Enter your name"></label>
+        <label class="field">Email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+        <label class="field">Password<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters"></label>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+      <form id="demoForm" class="form-grid auth-panel" role="tabpanel" aria-labelledby="demoTab" hidden>
+        <p class="muted">Demo workspaces are not protected by email/password authentication. Use fictional information.</p>
+        <label class="field">Display name<input name="displayName" required maxlength="60" placeholder="Enter your name"></label>
+        <label class="field">Existing BloomCycle ID (optional)<input name="memberId" placeholder="BC-…"></label>
+        <label class="field">Dashboard role<select name="role"><option value="woman">Woman</option><option value="doctor">Doctor</option><option value="asha">ASHA worker</option><option value="family">Trusted family</option><option value="admin">Admin</option></select></label>
+        <button class="btn primary" type="submit">Enter demo workspace</button>
+        <button class="btn" type="button" data-action="createProfile">Create local demo profile</button>
+      </form>
+      <div class="row"><button class="btn" type="button" id="loginInstall">Install app</button><button class="btn" type="button" data-action="shareApp">Share app link</button></div>
+      <p id="loginStatus" class="login-status" role="status" aria-live="polite"></p>
+      <p class="sub">This prototype stores data on its server and is not intended for real patient information or production account security.</p>
+    </div></div>
+  </section>
+  <script>
+    (() => {
+      const splash = document.getElementById('appSplash');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => {
+        splash.classList.add('splash-exit');
+        setTimeout(() => splash.remove(), reduced ? 30 : 350);
+      }, reduced ? 250 : 1700);
+    })();
+  </script>
+</body>
+</html>

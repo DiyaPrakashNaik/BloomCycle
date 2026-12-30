@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: bloomcycle
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: BLOOMCYCLE_DATA_DIR
+        value: /var/data
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: REQUIRE_AUTH
+        value: "true"
+    disk:
+      name: bloomcycle-data
+      mountPath: /var/data
+      sizeGB: 1
