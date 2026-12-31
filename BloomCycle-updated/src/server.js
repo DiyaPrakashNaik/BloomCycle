@@ -300,4 +300,4 @@ const server=http.createServer(async(req,res)=>{
     res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(readFileSync(file));
   } catch(e) { send(res,e.status||400,{error:e.message||'Request failed'}); }
 });
-server.listen(Number(process.env.PORT||3000),process.env.HOST||'127.0.0.1',()=>console.log('BloomCycle is running on port '+server.address().port));
+server.listen(Number(process.env.PORT||3000),process.env.HOST||'127.0.0.1',()=>console.log('BloomCycle is running at http://127.0.0.1:'+server.address().port));
